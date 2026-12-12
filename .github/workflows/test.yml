@@ -1,0 +1,331 @@
+# Instance tests of the module against a real Dolibarr, on the three
+# pinned legs of the compatibility matrix: the minimum Dolibarr of the
+# module descriptor (15.0, latest tag of the series), the supported
+# release and the latest 25.0 beta branch (develop). Each leg builds
+# its own instance (MariaDB service, Dolibarr sources and demo dump
+# held by the actions/cache entry, demo dump retagged with
+# install/step5.php, conf.php with forced authentication), deploys the
+# module as a real copy, activates it, runs the deterministic module
+# tests of tests/ (one process per file) and the page smoke over the
+# admin pages the module adds.
+#
+# Each leg loads the demo dump of the Dolibarr series it tests, named
+# per leg by DOLIBARR_DEMO_DUMP_VERSION:
+# - the min leg (15.0.3) loads the dump of its own series
+#   (mysqldump_dolibarr_15.0.0.sql, shipped at the 15.0.x tags) and
+#   retags it to the release tag (the whole upgrade, proven by the
+#   guard step);
+# - the supported leg does the same on the 24.0 series
+#   (mysqldump_dolibarr_24.0.0.sql, still shipped by the develop
+#   branch);
+# - the beta leg applies the migration scripts of its checkout first
+#   (24.0.0-25.0.0.sql), then retags to the DOL_VERSION of the branch
+#   (derived from the checkout itself, never hardcoded).
+#
+# The instance setup (MariaDB service, conf.php with forced
+# authentication) follows mdeweerd/dolibarr-extraitcompte, adapted to
+# the multi-leg matrix: the repository root IS the module, deployed as
+# a real copy in htdocs/custom the way a developer does it.
+name: test
+permissions:
+  contents: read
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+env:
+  DOLIBARR_ROOT: /home/runner/dolibarr
+  DOLIBARR_HTDOCS: /home/runner/dolibarr/htdocs
+  DOLIBARR_DOCUMENTS_ROOT: /home/runner/dolibarr/documents
+  MODULE: aibridge
+  MODULE_CLASS: modAibridge
+  RIGHTS_CLASS: aibridge
+
+  DB_HOST: 127.0.0.1
+  DB_PORT: "3306"
+  DB_NAME: dolibarr
+  DB_USER: root
+  DB_PASSWORD: dolibarr
+
+jobs:
+  phpunit-smoke:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # All legs report: a failure on one leg must not hide (or be
+      # hidden by) the state of the others.
+      fail-fast: false
+      matrix:
+        include:
+          # Floor of the compatibility matrix: the minimum Dolibarr
+          # of the module descriptor (need_dolibarr_version 15),
+          # tested at the latest tag of the series. Dump and PHP are
+          # per leg: the dump of its own series (15.0.0, shipped at
+          # the 15.0.x tags) and the module's claimed PHP floor (7.4),
+          # on ubuntu-22.04: the last runner image that provides it
+          # (GitHub deprecates the image until April 2027).
+          - leg: min-15.0
+            os: ubuntu-22.04
+            dolibarr_test_ref: "15.0.3"
+            dolibarr_demo_dump_version: "15.0.0"
+            php_test_version: "7.4"
+          # Supported release: exact tag of the series the analysis
+          # runs against.
+          - leg: supported
+            os: ubuntu-latest
+            dolibarr_test_ref: "24.0.4"
+            dolibarr_demo_dump_version: "24.0.0"
+            php_test_version: "8.3"
+          # Latest 25.0 beta branch: the module stays installable and
+          # its pages keep opening on the upcoming major.
+          - leg: beta-25.0
+            os: ubuntu-latest
+            dolibarr_test_ref: "develop"
+            dolibarr_demo_dump_version: "24.0.0"
+            php_test_version: "8.3"
+    env:
+      DOLIBARR_TEST_REF: ${{ matrix.dolibarr_test_ref }}
+      DOLIBARR_DEMO_DUMP_VERSION: ${{ matrix.dolibarr_demo_dump_version }}
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: ${{ env.DB_PASSWORD }}
+          MARIADB_DATABASE: ${{ env.DB_NAME }}
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # The Dolibarr download IS the cache: keyed on the test ref, holding
+      # the extracted sources and the demo dump, so nothing Dolibarr-side
+      # is redone per pipeline unless the ref changes. The develop leg
+      # follows the moving branch: bump the key suffix (v2, v3...) when a
+      # refresh of its cached sources is wanted.
+      - name: Restore Dolibarr sources and demo dump from cache
+        id: dolibarr-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.DOLIBARR_ROOT }}
+          key: dolibarr-test-${{ matrix.dolibarr_test_ref }}-v1
+          restore-keys: |
+            dolibarr-test-${{ matrix.dolibarr_test_ref }}-
+
+      - name: Download Dolibarr (cache miss only)
+        if: steps.dolibarr-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          ref="${DOLIBARR_TEST_REF}"
+          mkdir -p "${DOLIBARR_ROOT}"
+          # Resumable and retried: a mid-transfer reset costs the remaining
+          # bytes, not the whole download. The codeload URL serves tags
+          # and branches alike, so both legs download through it.
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --continue-at - \
+            -o /tmp/dolibarr.tar.gz \
+            "https://codeload.github.com/Dolibarr/dolibarr/tar.gz/${ref}"
+          tar -xzf /tmp/dolibarr.tar.gz -C "${DOLIBARR_ROOT}" --strip-components=1
+          rm -f /tmp/dolibarr.tar.gz
+          # The release tarball export-ignores dev/, so the demo dump is
+          # fetched separately from the blob at the same ref. Each leg
+          # loads the dump named by its DOLIBARR_DEMO_DUMP_VERSION.
+          mkdir -p "${DOLIBARR_ROOT}/dev/initdemo"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --continue-at - \
+            -o "${DOLIBARR_ROOT}/dev/initdemo/mysqldump_dolibarr_${DOLIBARR_DEMO_DUMP_VERSION}.sql" \
+            "https://raw.githubusercontent.com/Dolibarr/dolibarr/${ref}/dev/initdemo/mysqldump_dolibarr_${DOLIBARR_DEMO_DUMP_VERSION}.sql"
+
+      # Fail loudly when a retag or migration path would be unsound:
+      # - release-tag legs (min 15.0.x, supported 24.0.x): the demo dump
+      #   is the .0 of the series, so the tag must carry no x.y.z
+      #   migration scripts within the same minor series (the retag
+      #   is the whole upgrade).
+      # - beta leg (develop): the dump version is behind the branch,
+      #   so the checkout MUST carry the migration scripts that lead
+      #   from the dump to the branch (setup-test-instance.sh applies
+      #   every ${DOLIBARR_DEMO_DUMP_VERSION}-*.sql it finds).
+      - name: Guard the dump-to-instance upgrade path of this leg
+        run: |
+          set -euo pipefail
+          ref="${DOLIBARR_TEST_REF}"
+          if [ "${ref}" = "develop" ]; then
+            hits=$(find "${DOLIBARR_ROOT}/htdocs/install/mysql/migration" -name "${DOLIBARR_DEMO_DUMP_VERSION}-*.sql" 2>/dev/null || true)
+            if [ -z "${hits}" ]; then
+              echo "FAIL: Dolibarr ${ref} carries no ${DOLIBARR_DEMO_DUMP_VERSION}-*.sql migration;" >&2
+              echo "the demo dump ${DOLIBARR_DEMO_DUMP_VERSION} cannot be upgraded to the branch." >&2
+              exit 1
+            fi
+            echo "OK: ${ref} carries the migration path from the ${DOLIBARR_DEMO_DUMP_VERSION} dump:"
+            echo "${hits}"
+          else
+            series="${ref%.*}"
+            hits=$(find "${DOLIBARR_ROOT}/htdocs/install" \( -name "${series}.*-${series}.*.sql" -o -name "${series}.*-${series}.*.php" \) 2>/dev/null || true)
+            if [ -n "${hits}" ]; then
+              echo "FAIL: Dolibarr ${ref} carries x.y.z migration scripts for ${series};" >&2
+              echo "${hits}" >&2
+              echo "the demo dump is ${series}.0 and cannot be retagged to ${ref} with step5.php." >&2
+              exit 1
+            fi
+            echo "OK: no ${series}.x migration scripts in ${ref}; step5 retag is sound"
+          fi
+
+      # Dolibarr documents its maximum PHP version in
+      # htdocs/install/check.php ($arrayphpmaxversionwarning); the enforce
+      # step below fails clearly if the pinned PHP ever exceeds it.
+      # Dolibarr 15 documents none there (only the minimum): the leg
+      # then relies on its matrix-pinned PHP, and the enforce step
+      # skips with a clear line.
+      - name: Derive max PHP version from the Dolibarr sources
+        run: |
+          max=$(sed -n 's/.*\$arrayphpmaxversionwarning\s*=\s*array\s*(\s*\([0-9]\+\)\s*,\s*\([0-9]\+\).*/\1.\2/p' \
+            "${DOLIBARR_ROOT}/htdocs/install/check.php")
+          if [ -n "${max}" ]; then
+            echo "DOLIBARR_MAX_PHP=${max}" >> "${GITHUB_ENV}"
+            echo "Dolibarr ${DOLIBARR_TEST_REF} max PHP: ${max}"
+          else
+            echo "DOLIBARR_MAX_PHP=" >> "${GITHUB_ENV}"
+            echo "Dolibarr ${DOLIBARR_TEST_REF} documents no max PHP in check.php; the matrix-pinned PHP applies"
+          fi
+
+      - name: Set up PHP ${{ matrix.php_test_version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php_test_version }}
+          extensions: mysqli, gd, intl, zip, mbstring, curl, xml
+          coverage: none
+      - run: |
+          php -v
+          php -m | grep -ixE 'mysqli|gd|intl|zip|mbstring|curl|xml' | sort
+
+      - name: Enforce Dolibarr max PHP version
+        run: |
+          if [ -z "${DOLIBARR_MAX_PHP:-}" ]; then
+            echo "No documented max PHP for Dolibarr ${DOLIBARR_TEST_REF}: enforcing the matrix pin only"
+            exit 0
+          fi
+          installed=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+          if php -r 'exit(version_compare(PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION, getenv("DOLIBARR_MAX_PHP"), ">"));'; then
+            echo "OK: PHP ${installed} does not exceed Dolibarr max ${DOLIBARR_MAX_PHP}"
+          else
+            echo "FAIL: PHP ${installed} exceeds Dolibarr max ${DOLIBARR_MAX_PHP} (htdocs/install/check.php)"
+            exit 1
+          fi
+
+      # Through bash on purpose: the executable bit in git never decides
+      # the job (run, not rely).
+      - name: Load demo database and configure the instance
+        run: |
+          set -o pipefail
+          bash .ci/scripts/setup-test-instance.sh 2>&1 | tee setup-test-instance.log
+      - name: Surface the instance setup failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s setup-test-instance.log ]; then exit 0; fi
+          tail -12 setup-test-instance.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+
+      # The module lives at the root of this repository: the whole
+      # checkout is the module, deployed the way a developer does it.
+      # A real copy, not a symlink: module pages include main.inc.php
+      # through a relative path ("../../main.inc.php") that PHP
+      # resolves against the real script directory, and a symlink
+      # would leave that directory outside htdocs.
+      - name: Deploy the module as a real copy
+        run: |
+          mkdir -p "${DOLIBARR_HTDOCS}/custom/${MODULE}"
+          tar -C "${GITHUB_WORKSPACE}" --exclude=.git -cf - . \
+            | tar -C "${DOLIBARR_HTDOCS}/custom/${MODULE}" -xf -
+
+      # Activates the module the way Home - Setup - Modules does (which
+      # replays the activation data: the sql/ statements of the
+      # descriptor create the module tables here). The module declares
+      # no permissions of its own (admin-only pages), so the rights
+      # grant inside the script is conditional.
+      - name: Activate the module and grant its rights
+        run: |
+          set -o pipefail
+          php .ci/scripts/activate-module.php 2>&1 | tee activate-module.log
+      - name: Surface the activation failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s activate-module.log ]; then exit 0; fi
+          tail -12 activate-module.log | cut -c1-400 | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      # The deterministic module tests: plain PHP files, no framework,
+      # no network (the module's own convention: tests never fire real
+      # provider calls, they cost money). The instance-dependent ones
+      # (emb_math, tool_roundtrip) bootstrap the real instance through
+      # their own ../../../master.inc.php, which only resolves inside
+      # the deployed copy, so the suite runs from htdocs/custom/<module>,
+      # not from the checkout; the pure ones (lang_keys) are
+      # location-agnostic. One process per file: a fatal in one file
+      # takes that file down, not the whole suite. The output is teed
+      # into a log the annotation step below surfaces, so a failing
+      # test file is readable from the checks page alone.
+      - name: Run the deterministic module tests
+        run: |
+          set -o pipefail
+          {
+            set -euo pipefail
+            cd "${DOLIBARR_HTDOCS}/custom/${MODULE}"
+            shopt -s nullglob
+            files=(tests/*_test.php)
+            if [ ${#files[@]} -eq 0 ]; then
+              echo "No module test file in tests/: the page smoke below is the instance check of today."
+            else
+              failed=""; passed=0
+              for file in "${files[@]}"; do
+                name=$(basename "${file}")
+                echo "==== ${name}"
+                if php "${file}"; then
+                  passed=$((passed + 1))
+                else
+                  failed="${failed} ${name}"
+                fi
+              done
+              echo "${passed} test file(s) passed"
+              if [ -n "${failed}" ]; then
+                echo "Failed test files:${failed}"
+                exit 1
+              fi
+            fi
+          } 2>&1 | tee module-tests.log
+      - name: Surface the module tests failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s module-tests.log ]; then exit 0; fi
+          grep -aE 'FAIL|Failed test files|Fatal error|Parse error|Uncaught|Exception|Error:' module-tests.log | head -30 > /tmp/module-tests-lines.log || true
+          if [ ! -s /tmp/module-tests-lines.log ]; then tail -12 module-tests.log > /tmp/module-tests-lines.log; fi
+          cut -c1-400 /tmp/module-tests-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+      # The admin pages of the module have to open: 200, no PHP error
+      # in the body or the server log, and the marker of the feature on
+      # each page (a forbidden zone answers 200 as well). The provider
+      # card is opened on the CI fixture provider seeded by
+      # smoke-precheck.php (no key connected, no provider call fired).
+      - name: Page smoke
+        run: |
+          set -o pipefail
+          bash .ci/scripts/smoke-pages.sh 2>&1 | tee page-smoke.log
+      - name: Surface the page smoke failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          if [ ! -s page-smoke.log ]; then exit 0; fi
+          grep -aE 'ERROR:|Precheck:|PHP Fatal|PHP Parse|Uncaught' page-smoke.log | head -12 > /tmp/smoke-lines.log || true
+          if [ ! -s /tmp/smoke-lines.log ]; then tail -12 page-smoke.log > /tmp/smoke-lines.log; fi
+          cut -c1-400 /tmp/smoke-lines.log | while IFS= read -r line; do printf '::error::%s\n' "${line}"; done
+
+      - name: Provide server log as artifact
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: dolibarr-server-log-${{ matrix.leg }}
+          path: php-server.log
+          retention-days: 2

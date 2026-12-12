@@ -2,7 +2,7 @@
 
 > You are a developer (human or AI agent) integrating a Dolibarr module with AI providers.
 > This page is the complete contract. If your question is not answered here, read
-> `class/AIBridge.class.php` docblocks (source of truth) or `docs/doc.md` (design history).
+> `class/AIBridge.class.php` docblocks (source of truth) or `docs/SPECIFICATION.md` (specification and design history).
 
 ## 1. What AI-Bridge gives you
 

@@ -1,0 +1,661 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/calls.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/changelog.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/config.php
+
+		-
+			message: '#^Parameter \#3 \$active of function aibridge_set_provider_active expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/config.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/defaults.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/provider.php
+
+		-
+			message: '#^Parameter \#3 \$active of function aibridge_set_provider_active expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/provider.php
+
+		-
+			message: '#^Function json_encode invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/tester.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: admin/tester.php
+
+		-
+			message: '#^Method AIBridge\:\:chat\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:chat\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:chat\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:defaultModel\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_most_similar\(\) has parameter \$candidates with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_most_similar\(\) has parameter \$vector with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_most_similar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_similarity\(\) has parameter \$v1 with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_similarity\(\) has parameter \$v2 with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:emb_similarity\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:embed\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:embed\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:getProviders\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:image\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:image\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:listModels\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:models\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:resolveModel\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:resolveProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:softMaxTokens\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:softMaxTokens\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridge\:\:vectorMagnitude\(\) has parameter \$vector with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridge.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:chat\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:chat\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:chat\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:chat\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:embed\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:embed\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:embed\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:http\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:http\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:listModels\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:listModels\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:parseImagePart\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:stripOptionalParams\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnector\:\:stripOptionalParams\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Parameter \#3 \$value of function curl_setopt expects bool, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: class/AIBridgeConnector.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:buildMessages\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:buildMessages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:chat\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:chat\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:chat\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:chat\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:listModels\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:listModels\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:normalize\(\) has parameter \$decoded with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:normalize\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:translateTools\(\) has parameter \$tools with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorAnthropic\:\:translateTools\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Parameter \#3 \$ts1 of function aibridge_log_call_end expects int, float given\.$#'
+			identifier: argument.type
+			count: 4
+			path: class/AIBridgeConnectorAnthropic.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:buildMessages\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:buildMessages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:chat\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:chat\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:chat\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:chat\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:embed\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:embed\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:embed\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:extractDsmlToolCalls\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:listModels\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:listModels\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:normalize\(\) has parameter \$decoded with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgeConnectorOpenAI\:\:normalize\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Parameter \#3 \$ts1 of function aibridge_log_call_end expects int, float given\.$#'
+			identifier: argument.type
+			count: 7
+			path: class/AIBridgeConnectorOpenAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:chat\(\) has parameter \$messages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:chat\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:chat\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:chat\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:listModels\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:listModels\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:textToImage\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:textToImage\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Method AIBridgePluginFalAI\:\:textToImage\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Parameter \#3 \$ts1 of function aibridge_log_call_end expects int, float given\.$#'
+			identifier: argument.type
+			count: 4
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Property AIBridgePluginFalAI\:\:\$steps_map type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AIBridgePluginFalAI.class.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 24 and 14 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: core/modules/modAibridge.class.php
+
+		-
+			message: '#^Property DolibarrModules\:\:\$needUpdate \(bool\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: core/modules/modAibridge.class.php
+
+		-
+			message: '#^Function aibridge_caps_heuristic\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_calls\(\) has parameter \$sortfield with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_calls\(\) has parameter \$sortorder with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_calls\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_connector\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_default\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_effective_default\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_models\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_provider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_provider_logo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_get_providers\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_import_connect\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_import_detect\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_import_key_map\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_sync_models\(\) has parameter \$prov with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_sync_models\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_update_model\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_upsert_provider\(\) has parameter \$custom with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: lib/aibridge.lib.php
+
+		-
+			message: '#^Function aibridge_admin_prepare_head\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge_admin.lib.php
+
+		-
+			message: '#^Function aibridge_preset\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge_presets.lib.php
+
+		-
+			message: '#^Function aibridge_presets\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/aibridge_presets.lib.php
+
+		-
+			message: '#^Function json_encode invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: scripts/build_providers_json.php

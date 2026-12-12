@@ -1,0 +1,16 @@
+# Branch-local task files, never under git control (see
+# .agents/skill/aibridge/SKILL.md): docs/TODO.<branch>.user.md and
+# docs/PLAN.<branch>.user.md; the previous version moves to docs/archive/
+# when one is updated.
+docs/TODO*.md
+docs/PLAN*.md
+docs/archive/
+
+# Downloaded or generated for analysis, tests and CI: git status stays
+# clean after a full local run.
+*.swp
+dolibarr/
+dolibarr.tar.gz
+phan.phar
+phpstan.phar
+phpunit.phar
